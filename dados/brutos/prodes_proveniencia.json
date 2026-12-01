@@ -1,0 +1,115 @@
+{
+  "dataset": "Incremento no desmatamento da Amazônia Legal à partir de 2008",
+  "metadata": "https://terrabrasilis.dpi.inpe.br/geonetwork/srv/eng/catalog.search#/metadata/a5220c18-f7fa-4e3e-b39b-feeb3ccc4830",
+  "layer": "prodes-legal-amz:yearly_deforestation",
+  "filter": "year >= 2008",
+  "collection_date": "2026-10-13",
+  "expected_records": 835274,
+  "downloaded_records": 835274,
+  "uuid_unique": 835274,
+  "geometry_included": false,
+  "pages": [
+    {
+      "startIndex": 0,
+      "count": 50000,
+      "url": "https://terrabrasilis.dpi.inpe.br/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=prodes-legal-amz%3Ayearly_deforestation&outputFormat=application%2Fjson&propertyName=uuid%2Cfid%2Cstate%2Cyear%2Carea_km%2Cclass_name%2Cmain_class%2Cimage_date%2Cdef_cloud%2Csource%2Csatellite%2Csensor&CQL_FILTER=year+%3E%3D+2008&sortBy=uuid+A&count=50000&startIndex=0",
+      "sha256": "3d731b0274f91b85301f8b9c5c425659429a0ad96807358fc18380b9b61704cf"
+    },
+    {
+      "startIndex": 50000,
+      "count": 50000,
+      "url": "https://terrabrasilis.dpi.inpe.br/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=prodes-legal-amz%3Ayearly_deforestation&outputFormat=application%2Fjson&propertyName=uuid%2Cfid%2Cstate%2Cyear%2Carea_km%2Cclass_name%2Cmain_class%2Cimage_date%2Cdef_cloud%2Csource%2Csatellite%2Csensor&CQL_FILTER=year+%3E%3D+2008&sortBy=uuid+A&count=50000&startIndex=50000",
+      "sha256": "7161f611e710b01732e70222b04f51775bed156d991155d3b411518625143a9f"
+    },
+    {
+      "startIndex": 100000,
+      "count": 50000,
+      "url": "https://terrabrasilis.dpi.inpe.br/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=prodes-legal-amz%3Ayearly_deforestation&outputFormat=application%2Fjson&propertyName=uuid%2Cfid%2Cstate%2Cyear%2Carea_km%2Cclass_name%2Cmain_class%2Cimage_date%2Cdef_cloud%2Csource%2Csatellite%2Csensor&CQL_FILTER=year+%3E%3D+2008&sortBy=uuid+A&count=50000&startIndex=100000",
+      "sha256": "5db87cf42498bc56ed1bba6431f675e0801f51cf5a2652536230daea415f97d7"
+    },
+    {
+      "startIndex": 150000,
+      "count": 50000,
+      "url": "https://terrabrasilis.dpi.inpe.br/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=prodes-legal-amz%3Ayearly_deforestation&outputFormat=application%2Fjson&propertyName=uuid%2Cfid%2Cstate%2Cyear%2Carea_km%2Cclass_name%2Cmain_class%2Cimage_date%2Cdef_cloud%2Csource%2Csatellite%2Csensor&CQL_FILTER=year+%3E%3D+2008&sortBy=uuid+A&count=50000&startIndex=150000",
+      "sha256": "7217f8aff6b991b42c219cb14d5086e38e95dbf0abbca8182f74f360a44a43e2"
+    },
+    {
+      "startIndex": 200000,
+      "count": 50000,
+      "url": "https://terrabrasilis.dpi.inpe.br/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=prodes-legal-amz%3Ayearly_deforestation&outputFormat=application%2Fjson&propertyName=uuid%2Cfid%2Cstate%2Cyear%2Carea_km%2Cclass_name%2Cmain_class%2Cimage_date%2Cdef_cloud%2Csource%2Csatellite%2Csensor&CQL_FILTER=year+%3E%3D+2008&sortBy=uuid+A&count=50000&startIndex=200000",
+      "sha256": "eb1ed479bf9dfc899f4f3ce9f55d099ade9f5c3c782b6bd8e67fdf6955e54941"
+    },
+    {
+      "startIndex": 250000,
+      "count": 50000,
+      "url": "https://terrabrasilis.dpi.inpe.br/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=prodes-legal-amz%3Ayearly_deforestation&outputFormat=application%2Fjson&propertyName=uuid%2Cfid%2Cstate%2Cyear%2Carea_km%2Cclass_name%2Cmain_class%2Cimage_date%2Cdef_cloud%2Csource%2Csatellite%2Csensor&CQL_FILTER=year+%3E%3D+2008&sortBy=uuid+A&count=50000&startIndex=250000",
+      "sha256": "ad70915c89f57d624829e49c650126eb5d18f177bb50505720780fff40bb0feb"
+    },
+    {
+      "startIndex": 300000,
+      "count": 50000,
+      "url": "https://terrabrasilis.dpi.inpe.br/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=prodes-legal-amz%3Ayearly_deforestation&outputFormat=application%2Fjson&propertyName=uuid%2Cfid%2Cstate%2Cyear%2Carea_km%2Cclass_name%2Cmain_class%2Cimage_date%2Cdef_cloud%2Csource%2Csatellite%2Csensor&CQL_FILTER=year+%3E%3D+2008&sortBy=uuid+A&count=50000&startIndex=300000",
+      "sha256": "d6bcafda3a0edb5e11e221e75eeda72573d545de60283598bdfe6624b92c5e96"
+    },
+    {
+      "startIndex": 350000,
+      "count": 50000,
+      "url": "https://terrabrasilis.dpi.inpe.br/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=prodes-legal-amz%3Ayearly_deforestation&outputFormat=application%2Fjson&propertyName=uuid%2Cfid%2Cstate%2Cyear%2Carea_km%2Cclass_name%2Cmain_class%2Cimage_date%2Cdef_cloud%2Csource%2Csatellite%2Csensor&CQL_FILTER=year+%3E%3D+2008&sortBy=uuid+A&count=50000&startIndex=350000",
+      "sha256": "d7fc76442216a7f836d2ce3010a65d65397173d648467291edb67e36afadf827"
+    },
+    {
+      "startIndex": 400000,
+      "count": 50000,
+      "url": "https://terrabrasilis.dpi.inpe.br/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=prodes-legal-amz%3Ayearly_deforestation&outputFormat=application%2Fjson&propertyName=uuid%2Cfid%2Cstate%2Cyear%2Carea_km%2Cclass_name%2Cmain_class%2Cimage_date%2Cdef_cloud%2Csource%2Csatellite%2Csensor&CQL_FILTER=year+%3E%3D+2008&sortBy=uuid+A&count=50000&startIndex=400000",
+      "sha256": "bf02e0b2603ae5dde96b7c9c48349c19f0dce0bed95f871f764d76f39e1cc83f"
+    },
+    {
+      "startIndex": 450000,
+      "count": 50000,
+      "url": "https://terrabrasilis.dpi.inpe.br/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=prodes-legal-amz%3Ayearly_deforestation&outputFormat=application%2Fjson&propertyName=uuid%2Cfid%2Cstate%2Cyear%2Carea_km%2Cclass_name%2Cmain_class%2Cimage_date%2Cdef_cloud%2Csource%2Csatellite%2Csensor&CQL_FILTER=year+%3E%3D+2008&sortBy=uuid+A&count=50000&startIndex=450000",
+      "sha256": "da236d465660e0cfcac96f0c4c42036ad924176324dba2313303a22093b4ade7"
+    },
+    {
+      "startIndex": 500000,
+      "count": 50000,
+      "url": "https://terrabrasilis.dpi.inpe.br/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=prodes-legal-amz%3Ayearly_deforestation&outputFormat=application%2Fjson&propertyName=uuid%2Cfid%2Cstate%2Cyear%2Carea_km%2Cclass_name%2Cmain_class%2Cimage_date%2Cdef_cloud%2Csource%2Csatellite%2Csensor&CQL_FILTER=year+%3E%3D+2008&sortBy=uuid+A&count=50000&startIndex=500000",
+      "sha256": "6ae02cd810f8bf4c837fd117c0da30127ad1bfe3afad7d2333cd8b65523a1f91"
+    },
+    {
+      "startIndex": 550000,
+      "count": 50000,
+      "url": "https://terrabrasilis.dpi.inpe.br/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=prodes-legal-amz%3Ayearly_deforestation&outputFormat=application%2Fjson&propertyName=uuid%2Cfid%2Cstate%2Cyear%2Carea_km%2Cclass_name%2Cmain_class%2Cimage_date%2Cdef_cloud%2Csource%2Csatellite%2Csensor&CQL_FILTER=year+%3E%3D+2008&sortBy=uuid+A&count=50000&startIndex=550000",
+      "sha256": "ab8862f1e06124a5e1ea5549e250d3dc1102be6aec3c1e1cae037330535d7aef"
+    },
+    {
+      "startIndex": 600000,
+      "count": 50000,
+      "url": "https://terrabrasilis.dpi.inpe.br/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=prodes-legal-amz%3Ayearly_deforestation&outputFormat=application%2Fjson&propertyName=uuid%2Cfid%2Cstate%2Cyear%2Carea_km%2Cclass_name%2Cmain_class%2Cimage_date%2Cdef_cloud%2Csource%2Csatellite%2Csensor&CQL_FILTER=year+%3E%3D+2008&sortBy=uuid+A&count=50000&startIndex=600000",
+      "sha256": "3371454fb46ded61c853ff668253d158a3b5649efb6e9dc926ea68429ef8a6c9"
+    },
+    {
+      "startIndex": 650000,
+      "count": 50000,
+      "url": "https://terrabrasilis.dpi.inpe.br/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=prodes-legal-amz%3Ayearly_deforestation&outputFormat=application%2Fjson&propertyName=uuid%2Cfid%2Cstate%2Cyear%2Carea_km%2Cclass_name%2Cmain_class%2Cimage_date%2Cdef_cloud%2Csource%2Csatellite%2Csensor&CQL_FILTER=year+%3E%3D+2008&sortBy=uuid+A&count=50000&startIndex=650000",
+      "sha256": "5b3ccd25a3c05160e7d8d7437592133fce27eee7adc28cdf52c431963a2aa894"
+    },
+    {
+      "startIndex": 700000,
+      "count": 50000,
+      "url": "https://terrabrasilis.dpi.inpe.br/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=prodes-legal-amz%3Ayearly_deforestation&outputFormat=application%2Fjson&propertyName=uuid%2Cfid%2Cstate%2Cyear%2Carea_km%2Cclass_name%2Cmain_class%2Cimage_date%2Cdef_cloud%2Csource%2Csatellite%2Csensor&CQL_FILTER=year+%3E%3D+2008&sortBy=uuid+A&count=50000&startIndex=700000",
+      "sha256": "ebd4d2d5be55e39f709adce145e867dacb19d46d3fc3e643db4e932e6bc4b0a6"
+    },
+    {
+      "startIndex": 750000,
+      "count": 50000,
+      "url": "https://terrabrasilis.dpi.inpe.br/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=prodes-legal-amz%3Ayearly_deforestation&outputFormat=application%2Fjson&propertyName=uuid%2Cfid%2Cstate%2Cyear%2Carea_km%2Cclass_name%2Cmain_class%2Cimage_date%2Cdef_cloud%2Csource%2Csatellite%2Csensor&CQL_FILTER=year+%3E%3D+2008&sortBy=uuid+A&count=50000&startIndex=750000",
+      "sha256": "523da1d7284668fc4d1ebaa3179dcb00802b26790f747f76c8aac0f7922a7ab3"
+    },
+    {
+      "startIndex": 800000,
+      "count": 35274,
+      "url": "https://terrabrasilis.dpi.inpe.br/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=prodes-legal-amz%3Ayearly_deforestation&outputFormat=application%2Fjson&propertyName=uuid%2Cfid%2Cstate%2Cyear%2Carea_km%2Cclass_name%2Cmain_class%2Cimage_date%2Cdef_cloud%2Csource%2Csatellite%2Csensor&CQL_FILTER=year+%3E%3D+2008&sortBy=uuid+A&count=50000&startIndex=800000",
+      "sha256": "00314746f093184f219573518e29b8c9aebfa3fd3a753e2a0229205a75422628"
+    }
+  ]
+}

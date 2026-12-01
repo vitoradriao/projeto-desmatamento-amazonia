@@ -1,0 +1,28 @@
+cod_uf,uf,nome_uf,regiao,amazonia_legal,area_km2,populacao_2022
+11,RO,Rondônia,Norte,True,237754.172,1581196
+12,AC,Acre,Norte,True,164173.429,830018
+13,AM,Amazonas,Norte,True,1559255.881,3941613
+14,RR,Roraima,Norte,True,223644.53,636707
+15,PA,Pará,Norte,True,1245870.704,8120131
+16,AP,Amapá,Norte,True,142470.762,733759
+17,TO,Tocantins,Norte,True,277423.627,1511460
+21,MA,Maranhão,Nordeste,True,329651.496,6776699
+22,PI,Piauí,Nordeste,False,251755.481,3271199
+23,CE,Ceará,Nordeste,False,148894.447,8794957
+24,RN,Rio Grande do Norte,Nordeste,False,52809.599,3302729
+25,PB,Paraíba,Nordeste,False,56467.242,3974687
+26,PE,Pernambuco,Nordeste,False,98067.877,9058931
+27,AL,Alagoas,Nordeste,False,27830.661,3127683
+28,SE,Sergipe,Nordeste,False,21938.188,2210004
+29,BA,Bahia,Nordeste,False,564760.429,14141626
+31,MG,Minas Gerais,Sudeste,False,586513.983,20539989
+32,ES,Espírito Santo,Sudeste,False,46074.448,3833712
+33,RJ,Rio de Janeiro,Sudeste,False,43750.425,16055174
+35,SP,São Paulo,Sudeste,False,248219.485,44411238
+41,PR,Paraná,Sul,False,199298.981,11444380
+42,SC,Santa Catarina,Sul,False,95730.69,7610361
+43,RS,Rio Grande do Sul,Sul,False,281707.151,10882965
+50,MS,Mato Grosso do Sul,Centro-Oeste,False,357142.082,2757013
+51,MT,Mato Grosso,Centro-Oeste,True,903208.361,3658649
+52,GO,Goiás,Centro-Oeste,False,340242.859,7056495
+53,DF,Distrito Federal,Centro-Oeste,False,5760.784,2817381
