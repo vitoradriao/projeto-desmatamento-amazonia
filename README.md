@@ -17,7 +17,7 @@ Cada integrante preenche a própria linha, no próprio commit.
 | Clara Luz Lopes Dias da Cruz | _a preencher_ | _a preencher_ |
 | Matheus Abrão Flores | _a preencher_ | _a preencher_ |
 | Vinicius Santos Pereira | _a preencher_ | _a preencher_ |
-| Vitor de Aguiar Adrião | _a preencher_ | _a preencher_ |
+| Vitor de Aguiar Adrião | [vitoradriao](https://github.com/vitoradriao) | Estrutura do repositório e notebook de extração e integração (CP1) |
 
 ## Fontes de dados
 
