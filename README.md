@@ -16,7 +16,7 @@ Cada integrante preenche a própria linha, no próprio commit.
 |---|---|---|
 | Clara Luz Lopes Dias da Cruz | _a preencher_ | _a preencher_ |
 | Matheus Abrão Flores | _a preencher_ | _a preencher_ |
-| Vinicius Santos Pereira | _a preencher_ | _a preencher_ |
+| Vinicius Santos Pereira | [VintraDev](https://github.com/VintraDev) | Conferência dos merges e validação da integração (CP1) |
 | Vitor de Aguiar Adrião | [vitoradriao](https://github.com/vitoradriao) | Estrutura do repositório e notebook de extração e integração (CP1) |
 
 ## Fontes de dados
@@ -69,7 +69,7 @@ O notebook roda do início ao fim (Kernel → Restart & Run All) em cerca de 15 
 - [ ] CP1: fontes escolhidas e primeiro merge validado (`notebooks/01_extracao_integracao.ipynb`)
   - [x] Notebook roda do início ao fim (Kernel → Restart & Run All), verificado em 01/12/2026
   - [ ] Links, datas de coleta e formatos das fontes conferidos (responsável: Matheus)
-  - [ ] Merges conferidos: nenhum multiplicou linhas e os registros sem par estão explicados (responsável: Vinicius)
+  - [x] Merges conferidos: nenhum multiplicou linhas e os registros sem par estão explicados (responsável: Vinicius)
   - [ ] Pergunta-guia revisada pelo grupo (responsável: Clara)
   - [ ] Todo integrante tem pelo menos um commit
 - [ ] CP2: banco SQLite e consultas
