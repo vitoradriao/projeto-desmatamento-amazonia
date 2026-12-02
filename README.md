@@ -15,7 +15,7 @@ Cada integrante preenche a própria linha, no próprio commit.
 | Integrante | Usuário no GitHub | Parte em que mais contribuiu |
 |---|---|---|
 | Clara Luz Lopes Dias da Cruz | [claraluzlopes](https://github.com/claraluzlopes) | Revisão da pergunta-guia (CP1) |
-| Matheus Abrão Flores | [maflores04] | (https://github.com/maflores04) | Conferência das fontes de dados (CP1) |
+| Matheus Abrão Flores | [maflores04](https://github.com/maflores04)  | Conferência das fontes de dados (CP1) |
 | Vinicius Santos Pereira | [VintraDev](https://github.com/VintraDev) | Conferência dos merges e validação da integração (CP1) |
 | Vitor de Aguiar Adrião | [vitoradriao](https://github.com/vitoradriao) | Estrutura do repositório e notebook de extração e integração (CP1) |
 
