@@ -66,12 +66,12 @@ O notebook roda do início ao fim (Kernel → Restart & Run All) em cerca de 15 
 
 ## Andamento
 
-- [ ] CP1: fontes escolhidas e primeiro merge validado (`notebooks/01_extracao_integracao.ipynb`)
+- [x] CP1: fontes escolhidas e primeiro merge validado (`notebooks/01_extracao_integracao.ipynb`)
   - [x] Notebook roda do início ao fim (Kernel → Restart & Run All), verificado em 01/12/2026
-  - [ ] Links, datas de coleta e formatos das fontes conferidos (responsável: Matheus)
+  - [x] Links, datas de coleta e formatos das fontes conferidos (responsável: Matheus)
   - [x] Merges conferidos: nenhum multiplicou linhas e os registros sem par estão explicados (responsável: Vinicius)
   - [x] Pergunta-guia revisada pelo grupo (responsável: Clara)
-  - [ ] Todo integrante tem pelo menos um commit
+  - [x] Todo integrante tem pelo menos um commit
 - [ ] CP2: banco SQLite e consultas
 - [ ] CP3: perguntas, hipóteses e rascunho do painel
 - [ ] Entrega final: resumo executivo e vídeo do pitch (link aqui)
