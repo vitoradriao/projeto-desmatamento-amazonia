@@ -17,7 +17,7 @@ Cada integrante preenche a própria linha, no próprio commit.
 | Clara Luz Lopes Dias da Cruz | [claraluzlopes](https://github.com/claraluzlopes) | Revisão da pergunta-guia (CP1) |
 | Matheus Abrão Flores | [maflores04](https://github.com/maflores04)  | Conferência das fontes de dados (CP1) |
 | Vinicius Santos Pereira | [VintraDev](https://github.com/VintraDev) | Conferência dos merges e validação da integração (CP1) |
-| Vitor de Aguiar Adrião | [vitoradriao](https://github.com/vitoradriao) | Estrutura do repositório e notebook de extração e integração (CP1) |
+| Vitor de Aguiar Adrião | [vitoradriao](https://github.com/vitoradriao) | Estrutura do repositório, extração/integração (CP1) e banco SQLite/consultas (CP2) |
 
 ## Fontes de dados
 
@@ -46,9 +46,12 @@ requirements.txt
 dados/
   brutos/        # respostas originais das fontes
   tratados/      # CSVs após limpeza e integração
+  projeto.db     # banco SQLite gerado a partir dos dados tratados (CP2)
 notebooks/
   01_extracao_integracao.ipynb
-sql/             # consultas.sql (CP2)
+  02_etl_sql.ipynb
+sql/
+  consultas.sql  # consultas SQL comentadas (CP2)
 figuras/         # gráficos em PNG (CP3)
 docs/            # dicionário de dados, resumo executivo, pitch
 ```
@@ -62,7 +65,7 @@ pip install -r requirements.txt
 jupyter notebook notebooks/01_extracao_integracao.ipynb
 ```
 
-O notebook roda do início ao fim (Kernel → Restart & Run All) em cerca de 15 segundos. As respostas das APIs já estão em `dados/brutos/`, então não é preciso internet. Se um desses arquivos for apagado, o notebook baixa de novo.
+Os notebooks rodam do início ao fim (`Kernel → Restart & Run All`). As respostas das APIs já estão em `dados/brutos/`, então não é preciso internet. O notebook `02_etl_sql.ipynb` lê `dados/tratados/*.csv`, gera `dados/projeto.db` e executa as consultas de `sql/consultas.sql`.
 
 ## Andamento
 
@@ -72,6 +75,6 @@ O notebook roda do início ao fim (Kernel → Restart & Run All) em cerca de 15 
   - [x] Merges conferidos: nenhum multiplicou linhas e os registros sem par estão explicados (responsável: Vinicius)
   - [x] Pergunta-guia revisada pelo grupo (responsável: Clara)
   - [x] Todo integrante tem pelo menos um commit
-- [ ] CP2: banco SQLite e consultas
+- [x] CP2: banco SQLite e consultas (`notebooks/01_extracao_integracao.ipynb` concluído com `inner`, `left`, `concat` e `join`; `notebooks/02_etl_sql.ipynb`; `sql/consultas.sql`; `dados/projeto.db`)
 - [ ] CP3: perguntas, hipóteses e rascunho do painel
 - [ ] Entrega final: resumo executivo e vídeo do pitch (link aqui)
