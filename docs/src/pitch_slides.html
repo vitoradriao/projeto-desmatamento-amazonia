@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Pitch · Desmatamento e rebanho na Amazônia Legal</title>
+<style>
+  @page{size:13.333in 7.5in;margin:0}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Arial,sans-serif;color:#191919;background:#e9e9e9}
+  .s{width:13.333in;height:7.5in;background:#fff;padding:.55in .7in .45in;display:flex;flex-direction:column;position:relative;overflow:hidden;page-break-after:always;margin:0 auto 12px}
+  .s:last-child{page-break-after:auto}
+  .tag{font-size:13pt;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#f47230;margin:0 0 .12in}
+  h1{font-size:30pt;line-height:1.15;margin:0 0 .25in}
+  h2{font-size:22pt;margin:0 0 .12in}
+  p,li{font-size:17pt;line-height:1.45;margin:0 0 .12in}
+  .muted{color:#666}
+  .num{position:absolute;right:.5in;bottom:.28in;font-size:10pt;color:#999}
+  .fill{flex:1;min-height:0;display:flex;gap:.45in;align-items:center}
+  .fill img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+  .chart{flex:1.55;height:100%;display:flex;align-items:center;justify-content:center}
+  .side{flex:1}
+  .side p{font-size:16pt}
+  .side .big{font-size:40pt;font-weight:800;line-height:1.05;color:#f47230}
+  .side .big.blue{color:#257de0}
+  .cover{background:#191919;color:#fff;justify-content:center}
+  .cover h1{font-size:42pt;max-width:10.5in}
+  .cover p{color:#cfcfcf;font-size:17pt}
+  .cover .tag{color:#f47230}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:.3in;margin-top:.15in}
+  .card{border-top:5px solid #c4c4c4;padding-top:.12in}
+  .card.o{border-color:#f47230}.card.b{border-color:#257de0}
+  .card h3{font-size:16pt;margin:0 0 .06in}
+  .card p{font-size:15pt;line-height:1.4;color:#333}
+  .reco{display:grid;grid-template-columns:repeat(3,1fr);gap:.35in;margin-top:.1in}
+  .reco div{background:#fff4ee;border-left:6px solid #f47230;padding:.2in .22in}
+  .reco h3{font-size:17pt;margin:0 0 .1in}
+  .reco p{font-size:14pt;line-height:1.4;margin:0}
+  .bigidea{background:#fff4ee;border-left:8px solid #f47230;padding:.3in .4in;font-size:24pt;line-height:1.4}
+  .twoimg{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:.35in}
+  .twoimg figure{margin:0;display:flex;flex-direction:column;min-height:0}
+  .twoimg figcaption{font-size:14pt;font-weight:700;margin-bottom:.08in}
+  .twoimg img{flex:1;min-height:0;width:100%;object-fit:contain;object-position:left top}
+  ul{padding-left:.35in;margin:0}
+  code{font-family:Consolas,monospace;font-size:.85em;background:#f2f2f2;padding:0 .05in;border-radius:3px}
+</style></head><body>
+
+<!-- 1 · Vitor -->
+<section class="s cover">
+  <p class="tag">Projeto final · Data Science</p>
+  <h1>A floresta pode parar de cair sem o boi parar de crescer</h1>
+  <p>Desmatamento e rebanho bovino na Amazônia Legal, 2008–2025</p>
+  <p style="margin-top:.4in">Clara Luz Lopes Dias da Cruz · Matheus Abrão Flores · Vinicius Santos Pereira · Vitor de Aguiar Adrião<br>Engenharia de Software · UniEVANGÉLICA · dezembro de 2026</p>
+  <div class="num">1</div>
+</section>
+
+<!-- 2 · Clara -->
+<section class="s">
+  <p class="tag">O problema</p>
+  <h1>Todo ano a Amazônia perde milhares de km² de floresta. Para onde vai essa terra?</h1>
+  <div class="fill" style="align-items:flex-start">
+    <div class="side">
+      <p>A pecuária é apontada como o principal uso da área desmatada.</p>
+      <p>Queríamos testar isso com dados públicos, estado por estado, ano a ano.</p>
+    </div>
+    <div class="side" style="flex:1.3">
+      <h2>Pergunta-guia</h2>
+      <p class="bigidea" style="font-size:19pt">O avanço do rebanho bovino acompanha o desmatamento nos estados da Amazônia Legal, e quais estados concentram a perda de floresta quando se considera o tamanho do território?</p>
+    </div>
+  </div>
+  <div class="num">2</div>
+</section>
+
+<!-- 3 · Matheus -->
+<section class="s">
+  <p class="tag">Os dados</p>
+  <h1>Quatro fontes públicas, de dois órgãos oficiais</h1>
+  <div class="grid4">
+    <div class="card o"><h3>INPE / PRODES</h3><p>Fonte principal. 835.274 polígonos de desmatamento mapeados por satélite, 2008 a 2025. API WFS do TerraBrasilis.</p></div>
+    <div class="card b"><h3>IBGE · PPM 3939</h3><p>Rebanho bovino em 31 de dezembro, por estado e ano, 2008 a 2025. API SIDRA.</p></div>
+    <div class="card b"><h3>IBGE · Localidades</h3><p>Liga a sigla da UF (usada pelo INPE) ao código IBGE (usado pelo SIDRA).</p></div>
+    <div class="card b"><h3>IBGE · Censo 2022</h3><p>Área territorial e população de cada estado. Tabela 4714.</p></div>
+  </div>
+  <p class="muted" style="margin-top:.35in;font-size:15pt">Chave de junção: <b>UF + ano</b>. Todas as respostas brutas estão salvas no repositório, com link, data da coleta e hash.</p>
+  <div class="num">3</div>
+</section>
+
+<!-- 4 · Matheus -->
+<section class="s">
+  <p class="tag">O pipeline</p>
+  <h1>Do dado bruto à recomendação, em três notebooks</h1>
+  <div class="fill"><img src="../fluxo_pipeline.png" alt="Fluxo do pipeline em cinco etapas: fontes, extração e integração, banco e SQL, análise e entrega"></div>
+  <div class="num">4</div>
+</section>
+
+<!-- 5 · Vinicius -->
+<section class="s">
+  <p class="tag">Qualidade e integração</p>
+  <h1>835 mil polígonos viraram uma base de 162 linhas, sem perder nada</h1>
+  <div class="fill" style="align-items:flex-start">
+    <div class="side">
+      <ul>
+        <li>Limpeza: 0 registros em quarentena</li>
+        <li>Agregação: polígono → estado × ano</li>
+        <li><code>join</code>, <code>merge left</code>, <code>merge inner</code> e <code>concat</code>, todos com <code>validate=</code> e <code>indicator=True</code></li>
+        <li>162 → 162 → 162 linhas: nenhum merge duplicou dados</li>
+      </ul>
+    </div>
+    <div class="side">
+      <ul>
+        <li>Banco SQLite com 4 tabelas, chaves primárias e estrangeiras</li>
+        <li>8 consultas SQL comentadas: JOIN de 3 tabelas, CTE e funções de janela</li>
+        <li>Consulta de qualidade: 0 nulos, 0 chaves duplicadas</li>
+      </ul>
+    </div>
+  </div>
+  <div class="num">5</div>
+</section>
+
+<!-- 6 · Vinicius -->
+<section class="s">
+  <p class="tag">O cenário</p>
+  <h1>Depois do pico de 2022, o desmatamento caiu 59% até 2025</h1>
+  <div class="fill">
+    <div class="chart"><img src="../../figuras/01_desmatamento_anual.png" alt="Linha do desmatamento anual de 2008 a 2025"></div>
+    <div class="side"><p class="big">139.868 km²</p><p>derrubados em 18 anos, quase a área do Amapá.</p><p class="muted">Três fases: queda até 2012, alta até 2022 e nova queda forte desde 2023.</p></div>
+  </div>
+  <div class="num">6</div>
+</section>
+
+<!-- 7 · Clara -->
+<section class="s">
+  <p class="tag">Achado 1 · no tempo</p>
+  <h1>O rebanho cresceu 46% sem parar; o desmatamento subiu e desceu</h1>
+  <div class="fill">
+    <div class="chart"><img src="../../figuras/02_indice_desmatamento_rebanho.png" alt="Índice 2008=100: rebanho termina em 146 e desmatamento em 40"></div>
+    <div class="side"><p class="big blue">+33 mi</p><p>de cabeças entre 2008 e 2025.</p><p class="muted">Em 2023–2025 o desmatamento despencou e o rebanho ficou acima de 100 milhões. Ano a ano, um não segue o outro (r = 0,07).</p></div>
+  </div>
+  <div class="num">7</div>
+</section>
+
+<!-- 8 · Clara -->
+<section class="s">
+  <p class="tag">Achado 2 · no mapa</p>
+  <h1>Entre estados, sim: onde mais se desmatou, mais o rebanho cresceu</h1>
+  <div class="fill">
+    <div class="chart"><img src="../../figuras/05_dispersao_desmatamento_rebanho.png" alt="Dispersão entre desmatamento acumulado e bois adicionados por estado"></div>
+    <div class="side"><p class="big">r = 0,81</p><p>entre o desmatamento acumulado e os bois a mais por estado.</p><p class="muted">Pará, Mato Grosso e Rondônia aparecem entre os primeiros nas duas medidas. Correlação não é causa, mas aponta onde olhar.</p></div>
+  </div>
+  <div class="num">8</div>
+</section>
+
+<!-- 9 · Matheus -->
+<section class="s">
+  <p class="tag">Achado 3 · pelo território</p>
+  <h1>O Pará desmata mais, mas Rondônia perdeu a maior fatia do seu território</h1>
+  <div class="twoimg">
+    <figure><figcaption>Em km² (absoluto)</figcaption><img src="../../figuras/03_desmatamento_acumulado_uf.png" alt="Barras do desmatamento acumulado por estado, Pará com 40%"></figure>
+    <figure><figcaption>Em % do território (relativo)</figcaption><img src="../../figuras/04_desmatamento_relativo_territorio.png" alt="Barras do percentual do território desmatado, Rondônia com 7,1%"></figure>
+  </div>
+  <div class="num">9</div>
+</section>
+
+<!-- 10 · Matheus -->
+<section class="s">
+  <p class="tag">Achado 4 · a fronteira</p>
+  <h1>O desmatamento está migrando para o sul do Amazonas</h1>
+  <div class="fill">
+    <div class="chart"><img src="../../figuras/07_participacao_por_periodo.png" alt="Barras 100% por período: Amazonas sobe de 7% para 17%"></div>
+    <div class="side"><p class="big">7% → 17%</p><p>a fatia do Amazonas no desmatamento da região.</p><p class="muted">O Pará continua o maior, mas caiu de 46% para 36%. Em 2021 e 2022 o Amazonas foi o 2º estado que mais desmatou.</p></div>
+  </div>
+  <div class="num">10</div>
+</section>
+
+<!-- 11 · Vinicius -->
+<section class="s">
+  <p class="tag">Antes e depois</p>
+  <h1>O mesmo dado, contado de outro jeito</h1>
+  <div class="twoimg">
+    <figure><figcaption>Antes: 9 cores, legenda, grade, título genérico</figcaption><img src="../../figuras/08a_antes.png" alt="Gráfico padrão com nove linhas coloridas"></figure>
+    <figure><figcaption>Depois: cinza no contexto, cor só na mensagem</figcaption><img src="../../figuras/08b_depois.png" alt="Gráfico redesenhado com Pará e Amazonas em destaque"></figure>
+  </div>
+  <div class="num">11</div>
+</section>
+
+<!-- 12 · Vitor -->
+<section class="s">
+  <p class="tag">Big Idea</p>
+  <h1>Proteger a floresta não exige frear a pecuária</h1>
+  <p class="bigidea">Entre 2022 e 2025 o desmatamento caiu 59% e o rebanho continuou acima de 100 milhões de cabeças. Por isso, governos e frigoríficos devem <b>concentrar fiscalização e rastreabilidade do gado nos 4 estados que somam 85% da perda</b>.</p>
+  <div class="num">12</div>
+</section>
+
+<!-- 13 · Vitor -->
+<section class="s">
+  <p class="tag">Recomendações</p>
+  <h1>Três ações, cada uma apoiada num achado</h1>
+  <div class="reco">
+    <div><h3>1 · Fiscalizar onde está a perda</h3><p>Embargos e operações em PA, MT, AM e RO (85% do total), com prioridade ao sul do Amazonas, a fronteira que mais cresce.</p></div>
+    <div><h3>2 · Rastrear o boi</h3><p>Origem de cada animal, do nascimento ao abate, exigida por frigoríficos e crédito rural, começando por Pará e Rondônia.</p></div>
+    <div><h3>3 · Medir pelo território</h3><p>Publicar o % do território desmatado ao lado dos km², para que Rondônia e Acre não fiquem escondidos atrás do Pará.</p></div>
+  </div>
+  <p class="muted" style="margin-top:.35in;font-size:14pt"><b>Limitações:</b> correlação não prova causa · cruzamento por estado, e não por fazenda · PRODES cobre só a parte amazônica de MA, MT e TO · soma dos polígonos, e não a taxa oficial · próximo passo: cruzar com pastagem (MapBiomas).</p>
+  <div class="num">13</div>
+</section>
+
+<!-- 14 · Vitor -->
+<section class="s">
+  <p class="tag">Painel final</p>
+  <div class="fill" style="gap:.3in">
+    <div class="chart" style="flex:2.2"><img src="../../figuras/painel_final.png" alt="Painel final com números-chave e quatro gráficos"></div>
+    <div class="side"><h2>Obrigado!</h2><p style="font-size:14pt">Código, dados, notebooks e consultas:</p><p style="font-size:13pt"><b>github.com/vitoradriao/<br>projeto-desmatamento-amazonia</b></p><p class="muted" style="font-size:12pt">Fontes: INPE/PRODES · IBGE/SIDRA (PPM 3939, Censo 2022 4714) · IBGE Localidades</p></div>
+  </div>
+  <div class="num">14</div>
+</section>
+
+</body></html>

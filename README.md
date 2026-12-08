@@ -2,6 +2,27 @@
 
 Disciplina de Data Science · Engenharia de Software · UniEVANGÉLICA
 
+## Vídeo do pitch
+
+**Link do vídeo:** _(colar aqui o link do YouTube não listado ou do Google Drive com acesso "qualquer pessoa com o link")_
+
+Slides: [`docs/pitch_slides.pdf`](docs/pitch_slides.pdf) · Roteiro com a fala de cada integrante: [`docs/roteiro_pitch.md`](docs/roteiro_pitch.md)
+
+## Resultado em uma frase (Big Idea)
+
+Entre 2022 e 2025 o desmatamento anual na Amazônia Legal caiu 59%, e o rebanho bovino continuou acima de 100 milhões de cabeças: proteger a floresta não exige frear a pecuária. Por isso, governos e frigoríficos devem concentrar fiscalização e rastreabilidade do gado nos 4 estados que somam 85% da perda (Pará, Mato Grosso, Amazonas e Rondônia).
+
+![Painel final](figuras/painel_final.png)
+
+| Hipótese | Resultado |
+|---|---|
+| Os estados que mais desmataram foram os que mais ganharam bois | **Confirmada:** r = 0,81 entre os 9 estados |
+| Ano a ano, o rebanho sobe e desce com o desmatamento | **Refutada:** o rebanho cresceu 46% em linha quase reta; o desmatamento oscilou |
+| Pelo tamanho do território, o ranking muda | **Confirmada:** Rondônia perdeu 7,1% da sua área, o maior peso relativo |
+| O desmatamento mudou de lugar | **Confirmada:** a fatia do Amazonas subiu de 7% para 17% |
+
+Resumo executivo de uma página: [`docs/resumo_executivo.pdf`](docs/resumo_executivo.pdf)
+
 ## Tema e pergunta-guia
 
 **Tema:** desmatamento na Amazônia Legal, a partir dos incrementos anuais mapeados pelo INPE/PRODES (2008 a 2025). É o mesmo tema e o mesmo dataset do trabalho de limpeza de dados.
@@ -44,17 +65,26 @@ As três fontes novas são do IBGE, um publicador diferente da fonte principal (
 README.md
 requirements.txt
 dados/
-  brutos/        # respostas originais das fontes
-  tratados/      # CSVs após limpeza e integração
-  projeto.db     # banco SQLite gerado a partir dos dados tratados (CP2)
+  brutos/                      # respostas originais das fontes
+  tratados/                    # CSVs após limpeza e integração
+  projeto.db                   # banco SQLite (gerado pelo notebook 02)
 notebooks/
-  01_extracao_integracao.ipynb
-  02_etl_sql.ipynb
+  01_extracao_integracao.ipynb # extração, limpeza e junções validadas
+  02_etl_sql.ipynb             # carga no SQLite e consultas
+  03_eda_visualizacao.ipynb    # hipóteses, 8 gráficos, antes e depois, painel final
 sql/
-  consultas.sql  # consultas SQL comentadas (CP2)
-figuras/         # gráficos em PNG (CP3)
-docs/            # dicionário de dados, resumo executivo, pitch
+  consultas.sql                # as 8 consultas, comentadas
+figuras/                       # gráficos em PNG gerados pelo notebook 03
+docs/
+  dicionario_dados.md          # tabelas, colunas, tipos e métricas
+  fluxo_pipeline.md / .png     # diagrama do fluxo do pipeline
+  resumo_executivo.pdf         # uma página: Big Idea, gráficos, recomendações, limitações
+  pitch_slides.pdf             # slides do pitch
+  roteiro_pitch.md             # roteiro do vídeo, com a fala de cada integrante
+  src/                         # HTML de onde saem os PDFs e o diagrama
 ```
+
+Documentação: [dicionário de dados](docs/dicionario_dados.md) · [fluxo do pipeline](docs/fluxo_pipeline.md)
 
 ## Como rodar
 
@@ -62,10 +92,22 @@ docs/            # dicionário de dados, resumo executivo, pitch
 python -m venv .venv
 .venv\Scripts\activate          # no Linux/Mac: source .venv/bin/activate
 pip install -r requirements.txt
-jupyter notebook notebooks/01_extracao_integracao.ipynb
+jupyter notebook
 ```
 
-Os notebooks rodam do início ao fim (`Kernel → Restart & Run All`). As respostas das APIs já estão em `dados/brutos/`, então não é preciso internet. O notebook `02_etl_sql.ipynb` lê `dados/tratados/*.csv`, gera `dados/projeto.db` e executa as consultas de `sql/consultas.sql`.
+Rode os notebooks **na ordem**, cada um com `Kernel → Restart & Run All`:
+
+1. `notebooks/01_extracao_integracao.ipynb`: lê `dados/brutos/`, limpa, integra e grava `dados/tratados/*.csv`.
+2. `notebooks/02_etl_sql.ipynb`: cria `dados/projeto.db` do zero a partir dos CSVs e executa as consultas.
+3. `notebooks/03_eda_visualizacao.ipynb`: lê o banco pelas consultas de `sql/consultas.sql` e grava os gráficos em `figuras/`.
+
+As respostas das APIs já estão em `dados/brutos/`, então não é preciso internet. Para rodar tudo de uma vez pelo terminal:
+
+```
+jupyter nbconvert --to notebook --execute --inplace notebooks/01_extracao_integracao.ipynb notebooks/02_etl_sql.ipynb notebooks/03_eda_visualizacao.ipynb
+```
+
+Os PDFs de `docs/` saem dos HTML de `docs/src/` (abrir no navegador e imprimir em PDF, sem margens).
 
 ## Andamento
 
@@ -76,5 +118,12 @@ Os notebooks rodam do início ao fim (`Kernel → Restart & Run All`). As respos
   - [x] Pergunta-guia revisada pelo grupo (responsável: Clara)
   - [x] Todo integrante tem pelo menos um commit
 - [x] CP2: banco SQLite e consultas (`notebooks/01_extracao_integracao.ipynb` concluído com `inner`, `left`, `concat` e `join`; `notebooks/02_etl_sql.ipynb`; `sql/consultas.sql`; `dados/projeto.db`)
-- [ ] CP3: perguntas, hipóteses e rascunho do painel
-- [ ] Entrega final: resumo executivo e vídeo do pitch (link aqui)
+- [x] CP3: perguntas, hipóteses, gráficos e painel (`notebooks/03_eda_visualizacao.ipynb`)
+- [ ] Entrega final
+  - [x] Notebooks 01, 02 e 03 rodam do início ao fim (Restart & Run All), verificado em 08/12/2026
+  - [x] `sql/consultas.sql` com as 8 consultas e `dados/projeto.db`
+  - [x] Dicionário de dados e diagrama do fluxo do pipeline
+  - [x] Resumo executivo (1 página) e slides do pitch em PDF
+  - [ ] Vídeo do pitch gravado (5 a 7 min, todos falam) e link colado acima e na tarefa
+  - [ ] Link do vídeo testado numa aba anônima
+  - [ ] Cada integrante atualiza a própria linha na tabela de integrantes, no próprio commit
