@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Fluxo do pipeline</title>
+<style>
+  body{margin:0;font-family:"Segoe UI",Arial,sans-serif;color:#191919;background:#fff}
+  .wrap{padding:28px 32px;width:1536px;box-sizing:border-box}
+  h1{font-size:24px;margin:0 0 20px}
+  .flow{display:grid;grid-template-columns:1fr 24px 1.25fr 24px 1fr 24px 1fr 24px .9fr;align-items:stretch}
+  .col{border:1px solid #d9d9d9;border-radius:10px;padding:14px;background:#fafafa}
+  .col h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#666;margin:0 0 4px}
+  .col h3{font-size:15px;margin:0 0 10px;font-family:Consolas,monospace;color:#191919}
+  .box{background:#fff;border:1px solid #d9d9d9;border-left:4px solid #c4c4c4;border-radius:6px;padding:8px 10px;margin-bottom:8px;font-size:13.5px;line-height:1.35}
+  .box b{display:block;font-size:14px}
+  .box.inpe{border-left-color:#f47230}.box.ibge{border-left-color:#257de0}.box.out{border-left-color:#191919}
+  .arrow{display:flex;align-items:center;justify-content:center;color:#999;font-size:22px}
+  code{font-family:Consolas,monospace;font-size:12.5px}
+  .note{font-size:12px;color:#666;margin-top:14px}
+</style></head><body><div class="wrap">
+<h1>Fluxo do pipeline: do dado bruto à recomendação</h1>
+<div class="flow">
+  <div class="col"><h2>1 · Fontes públicas</h2><h3>APIs</h3>
+    <div class="box inpe"><b>INPE / PRODES</b>API WFS, 835.274 polígonos de desmatamento, 2008–2025</div>
+    <div class="box ibge"><b>IBGE / SIDRA 3939</b>rebanho bovino por UF e ano (PPM)</div>
+    <div class="box ibge"><b>IBGE Localidades</b>sigla ↔ código IBGE da UF, região</div>
+    <div class="box ibge"><b>IBGE / SIDRA 4714</b>Censo 2022: área e população</div>
+  </div>
+  <div class="arrow">→</div>
+  <div class="col"><h2>2 · Extração e integração</h2><h3>01_extracao_integracao</h3>
+    <div class="box"><b>Brutos salvos</b><code>dados/brutos/</code>, com proveniência e SHA-256</div>
+    <div class="box"><b>Limpeza do PRODES</b>texto, tipos, datas, quarentena (0 registros)</div>
+    <div class="box"><b>Agregação</b>polígono → UF × ano (162 linhas)</div>
+    <div class="box"><b>Junções validadas</b><code>join</code> · <code>merge left</code> · <code>merge inner</code> · <code>concat</code>, com <code>validate=</code> e <code>indicator=True</code></div>
+    <div class="box out"><b>Tratados</b><code>dados/tratados/*.csv</code></div>
+  </div>
+  <div class="arrow">→</div>
+  <div class="col"><h2>3 · Banco e SQL</h2><h3>02_etl_sql</h3>
+    <div class="box out"><b>dados/projeto.db</b>SQLite com 4 tabelas, chaves primárias e estrangeiras</div>
+    <div class="box"><code>dim_uf</code> · <code>prodes_uf_ano</code><br><code>rebanho_bovino_uf_ano</code> · <code>base_uf_ano</code></div>
+    <div class="box"><b>sql/consultas.sql</b>8 consultas: qualidade, JOIN de 3 tabelas, CTE e funções de janela</div>
+  </div>
+  <div class="arrow">→</div>
+  <div class="col"><h2>4 · Análise</h2><h3>03_eda_visualizacao</h3>
+    <div class="box"><b>4 hipóteses testadas</b>3 confirmadas, 1 refutada</div>
+    <div class="box"><b>8 gráficos, 5 tipos</b>linha, barras, dispersão, mapa de calor, barras empilhadas</div>
+    <div class="box"><b>Antes e depois</b>o mesmo dado redesenhado</div>
+    <div class="box out"><b>Painel final</b><code>figuras/painel_final.png</code></div>
+  </div>
+  <div class="arrow">→</div>
+  <div class="col"><h2>5 · Entrega</h2><h3>docs/</h3>
+    <div class="box out"><b>Resumo executivo</b>1 página, Big Idea e recomendações</div>
+    <div class="box out"><b>Pitch</b>slides + vídeo de 5 a 7 min</div>
+    <div class="box"><b>Dicionário de dados</b><code>dicionario_dados.md</code></div>
+  </div>
+</div>
+<p class="note">Laranja: fonte principal (INPE). Azul: fontes novas (IBGE). Chave de junção: UF + ano; a API de Localidades liga a sigla (PRODES) ao código IBGE (SIDRA).</p>
+</div></body></html>
