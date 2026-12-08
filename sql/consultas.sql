@@ -1,5 +1,5 @@
 -- =============================================================================
--- Consultas SQL — Projeto Desmatamento na Amazônia Legal (CP2)
+-- Consultas SQL — Projeto Desmatamento na Amazônia Legal (CP2 e entrega final)
 -- Banco: dados/projeto.db (SQLite)
 -- Tabelas: dim_uf, prodes_uf_ano, rebanho_bovino_uf_ano, base_uf_ano
 -- =============================================================================
@@ -149,3 +149,76 @@ SELECT
 FROM ranking_uf
 WHERE pos = 1
 ORDER BY pico_desmatamento_km2 DESC;
+
+
+-- =============================================================================
+-- Consultas usadas no notebook 03 (EDA e visualização)
+-- O notebook 03 lê este arquivo e executa cada consulta pelo número.
+-- =============================================================================
+
+-- -----------------------------------------------------------------------------
+-- Consulta 6: Incremento por UF e ano, com a participação de cada UF no ano
+-- O que responde: quanto cada estado desmatou em cada ano e que fatia do total
+-- da Amazônia Legal isso representa (função de janela SUM() OVER PARTITION BY).
+-- Alimenta o mapa de calor e o exercício de antes e depois.
+-- -----------------------------------------------------------------------------
+SELECT
+    uf,
+    ano,
+    ROUND(incremento_km2, 2) AS incremento_km2,
+    bovinos_cabecas,
+    ROUND(100.0 * incremento_km2 / SUM(incremento_km2) OVER (PARTITION BY ano), 2) AS participacao_ano_pct
+FROM base_uf_ano
+ORDER BY uf, ano;
+
+
+-- -----------------------------------------------------------------------------
+-- Consulta 7: Participação de cada UF no desmatamento por período
+-- O que responde: a fronteira do desmatamento mudou de lugar? Compara a fatia de
+-- cada estado em quatro períodos: queda (2008–2012), estabilidade (2013–2018),
+-- alta (2019–2022) e nova queda (2023–2025).
+-- -----------------------------------------------------------------------------
+WITH por_periodo AS (
+    SELECT
+        CASE
+            WHEN ano <= 2012 THEN '2008-2012'
+            WHEN ano <= 2018 THEN '2013-2018'
+            WHEN ano <= 2022 THEN '2019-2022'
+            ELSE '2023-2025'
+        END AS periodo,
+        uf,
+        SUM(incremento_km2) AS desmatamento_km2
+    FROM base_uf_ano
+    GROUP BY periodo, uf
+)
+SELECT
+    periodo,
+    uf,
+    ROUND(desmatamento_km2, 2) AS desmatamento_km2,
+    ROUND(100.0 * desmatamento_km2 / SUM(desmatamento_km2) OVER (PARTITION BY periodo), 2) AS participacao_pct
+FROM por_periodo
+ORDER BY periodo, participacao_pct DESC;
+
+
+-- -----------------------------------------------------------------------------
+-- Consulta 8: Desmatamento e rebanho em índice (2008 = 100)
+-- O que responde: no tempo, o rebanho sobe e desce junto com o desmatamento?
+-- As duas séries têm unidades diferentes (km2 e cabeças), então são levadas a
+-- uma base comum (2008 = 100) com FIRST_VALUE() em vez de um gráfico com dois eixos.
+-- -----------------------------------------------------------------------------
+WITH anual AS (
+    SELECT
+        ano,
+        SUM(incremento_km2) AS desmatamento_km2,
+        SUM(bovinos_cabecas) AS rebanho_cabecas
+    FROM base_uf_ano
+    GROUP BY ano
+)
+SELECT
+    ano,
+    ROUND(desmatamento_km2, 2) AS desmatamento_km2,
+    rebanho_cabecas,
+    ROUND(100.0 * desmatamento_km2 / FIRST_VALUE(desmatamento_km2) OVER (ORDER BY ano), 1) AS indice_desmatamento,
+    ROUND(100.0 * rebanho_cabecas / FIRST_VALUE(rebanho_cabecas) OVER (ORDER BY ano), 1) AS indice_rebanho
+FROM anual
+ORDER BY ano;
