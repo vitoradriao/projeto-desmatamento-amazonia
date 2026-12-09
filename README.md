@@ -4,7 +4,7 @@ Disciplina de Data Science · Engenharia de Software · UniEVANGÉLICA
 
 ## Vídeo do pitch
 
-**Link do vídeo:** _(colar aqui o link do YouTube não listado ou do Google Drive com acesso "qualquer pessoa com o link")_
+**Link do vídeo:** https://www.youtube.com/watch?v=QWb_2uYKrZg (YouTube, não listado)
 
 Slides: [`docs/pitch_slides.pdf`](docs/pitch_slides.pdf) · Roteiro com a fala de cada integrante: [`docs/roteiro_pitch.md`](docs/roteiro_pitch.md)
 
@@ -124,6 +124,7 @@ Os PDFs de `docs/` saem dos HTML de `docs/src/` (abrir no navegador e imprimir e
   - [x] `sql/consultas.sql` com as 8 consultas e `dados/projeto.db`
   - [x] Dicionário de dados e diagrama do fluxo do pipeline
   - [x] Resumo executivo (1 página) e slides do pitch em PDF
-  - [ ] Vídeo do pitch gravado (5 a 7 min, todos falam) e link colado acima e na tarefa
-  - [ ] Link do vídeo testado numa aba anônima
+  - [x] Vídeo do pitch gravado e link colado acima
+  - [x] Link do vídeo abre sem login (não listado), verificado em 09/12/2026
+  - [ ] Link do vídeo colado no campo de texto da tarefa
   - [ ] Cada integrante atualiza a própria linha na tabela de integrantes, no próprio commit
